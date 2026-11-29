@@ -1,0 +1,25 @@
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #f8f9fa;
+}
+
+.sidebar .nav-link {
+  transition: background 0.15s;
+  &:hover, &.active {
+    background: rgba(255,255,255,0.12);
+    color: #fff !important;
+  }
+  &.active {
+    background: rgba(13,110,253,0.3);
+    border-left: 3px solid #0d6efd;
+  }
+}
+
+.card { border-radius: 12px !important; }
+
+.modal { z-index: 1055; }
+.modal-backdrop { z-index: 1050; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }

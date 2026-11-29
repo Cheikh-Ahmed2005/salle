@@ -1,0 +1,131 @@
+<div class="p-4">
+  <h2 class="mb-4 fw-bold">Tableau de bord</h2>
+
+  <!-- Stats Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #0d6efd !important;">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="text-muted small mb-1">Total Membres</p>
+              <h3 class="fw-bold mb-0">{{ memberStats?.total }}</h3>
+            </div>
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-people-fill text-primary fs-4"></i>
+            </div>
+          </div>
+          <small class="text-success"><i class="bi bi-arrow-up"></i> {{ memberStats?.actifs }} actifs</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #198754 !important;">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="text-muted small mb-1">Membres Actifs</p>
+              <h3 class="fw-bold mb-0">{{ memberStats?.actifs }}</h3>
+            </div>
+            <div class="bg-success bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-person-check-fill text-success fs-4"></i>
+            </div>
+          </div>
+          <small class="text-muted">{{ memberStats?.inactifs }} inactifs</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #ffc107 !important;">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="text-muted small mb-1">Equipements</p>
+              <h3 class="fw-bold mb-0">{{ equipmentStats?.total }}</h3>
+            </div>
+            <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-tools text-warning fs-4"></i>
+            </div>
+          </div>
+          <small class="text-danger">{{ equipmentStats?.mauvais }} necessitent maintenance</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #dc3545 !important;">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="text-muted small mb-1">Abonnements Annuels</p>
+              <h3 class="fw-bold mb-0">{{ memberStats?.annuel }}</h3>
+            </div>
+            <div class="bg-danger bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-credit-card text-danger fs-4"></i>
+            </div>
+          </div>
+          <small class="text-muted">{{ memberStats?.mensuel }} mensuels</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <!-- Recent Members -->
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
+          <h6 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Membres Recents</h6>
+          <a routerLink="/members" class="btn btn-sm btn-outline-primary">Voir tout</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <div *ngFor="let member of recentMembers" class="list-group-item d-flex align-items-center gap-3">
+              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width:40px;height:40px;min-width:40px;">
+                {{ member.prenom[0] }}{{ member.nom[0] }}
+              </div>
+              <div class="flex-grow-1">
+                <div class="fw-semibold">{{ member.prenom }} {{ member.nom }}</div>
+                <small class="text-muted">{{ member.objectif }}</small>
+              </div>
+              <span class="badge" [ngClass]="{
+                'bg-success': member.statut === 'actif',
+                'bg-secondary': member.statut === 'inactif',
+                'bg-warning text-dark': member.statut === 'suspendu'
+              }">{{ member.statut }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Classes -->
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
+          <h6 class="fw-bold mb-0"><i class="bi bi-calendar-week me-2 text-success"></i>Prochains Cours</h6>
+          <a routerLink="/classes" class="btn btn-sm btn-outline-success">Voir tout</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <div *ngFor="let cls of upcomingClasses" class="list-group-item">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-semibold">{{ cls.nom }}</div>
+                  <small class="text-muted"><i class="bi bi-person me-1"></i>{{ cls.coach }}</small>
+                </div>
+                <div class="text-end">
+                  <div class="small text-muted">{{ cls.jour }} {{ cls.heureDebut }}</div>
+                  <small class="text-muted">{{ cls.inscrits }}/{{ cls.capaciteMax }} inscrits</small>
+                </div>
+              </div>
+              <div class="progress mt-2" style="height:4px;">
+                <div class="progress-bar" [ngClass]="getOccupancyPercent(cls.inscrits, cls.capaciteMax) >= 90 ? 'bg-danger' : 'bg-success'"
+                     [style.width.%]="getOccupancyPercent(cls.inscrits, cls.capaciteMax)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

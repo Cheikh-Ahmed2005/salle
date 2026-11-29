@@ -1,0 +1,28 @@
+<div class="sidebar bg-dark text-white d-flex flex-column" style="width:240px; min-height:calc(100vh - 56px);">
+  <div class="p-3">
+    <small class="text-uppercase text-secondary fw-semibold tracking-wide">Menu Principal</small>
+  </div>
+  <nav class="nav flex-column px-2 gap-1">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
+      <i class="bi bi-speedometer2 fs-5"></i><span>Tableau de bord</span>
+    </a>
+    <a routerLink="/members" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
+      <i class="bi bi-people-fill fs-5"></i><span>Membres</span>
+    </a>
+    <a routerLink="/classes" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
+      <i class="bi bi-calendar-week fs-5"></i><span>Cours & Seances</span>
+    </a>
+    <a routerLink="/equipment" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
+      <i class="bi bi-tools fs-5"></i><span>Equipements</span>
+    </a>
+    <a routerLink="/subscriptions" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
+      <i class="bi bi-credit-card fs-5"></i><span>Abonnements</span>
+    </a>
+  </nav>
+  <div class="mt-auto p-3 border-top border-secondary">
+    <div class="d-flex align-items-center gap-2">
+      <div class="bg-success rounded-circle" style="width:8px;height:8px;"></div>
+      <small class="text-secondary">Salle ouverte</small>
+    </div>
+  </div>
+</div>

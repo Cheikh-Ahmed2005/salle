@@ -1,0 +1,135 @@
+<div class="p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-calendar-week me-2 text-success"></i>Cours & Seances</h2>
+    <button class="btn btn-success" (click)="openAdd()">
+      <i class="bi bi-plus-lg me-2"></i>Nouveau Cours
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" class="form-control" placeholder="Rechercher par nom ou coach..." [(ngModel)]="search" (input)="applyFilters()">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="filterJour" (change)="applyFilters()">
+            <option value="">Tous les jours</option>
+            <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="filterCategorie" (change)="applyFilters()">
+            <option value="">Toutes categories</option>
+            <option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</option>
+          </select>
+        </div>
+        <div class="col-md-1 d-flex align-items-center">
+          <small class="text-muted">{{ filtered.length }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="row g-3">
+    <div class="col-md-6 col-lg-4" *ngFor="let cls of filtered">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header border-0 d-flex align-items-center gap-2 pb-0" style="background: transparent;">
+          <i class="bi fs-5 text-success" [ngClass]="getCategoryIcon(cls.categorie)"></i>
+          <div class="flex-grow-1">
+            <h6 class="fw-bold mb-0">{{ cls.nom }}</h6>
+            <small class="text-muted">{{ cls.salle }}</small>
+          </div>
+          <span class="badge" [ngClass]="getNiveauBadge(cls.niveau)">{{ cls.niveau }}</span>
+        </div>
+        <div class="card-body">
+          <p class="text-muted small mb-2">{{ cls.description }}</p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-light text-dark border"><i class="bi bi-person me-1"></i>{{ cls.coach }}</span>
+            <span class="badge bg-light text-dark border"><i class="bi bi-calendar me-1"></i>{{ cls.jour }}</span>
+            <span class="badge bg-light text-dark border"><i class="bi bi-clock me-1"></i>{{ cls.heureDebut }}-{{ cls.heureFin }}</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <small class="text-muted">Remplissage</small>
+            <small><strong>{{ cls.inscrits }}</strong>/{{ cls.capaciteMax }}</small>
+          </div>
+          <div class="progress" style="height:6px;">
+            <div class="progress-bar" [ngClass]="cls.inscrits >= cls.capaciteMax ? 'bg-danger' : cls.inscrits/cls.capaciteMax > 0.8 ? 'bg-warning' : 'bg-success'"
+                 [style.width.%]="(cls.inscrits/cls.capaciteMax)*100"></div>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0 d-flex justify-content-end gap-2">
+          <button class="btn btn-sm btn-outline-primary" (click)="openEdit(cls)"><i class="bi bi-pencil"></i></button>
+          <button class="btn btn-sm btn-outline-danger" (click)="confirmDelete(cls.id)"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12" *ngIf="filtered.length === 0">
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>Aucun cours trouve
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop fade show" *ngIf="showModal" (click)="showModal=false"></div>
+<div class="modal show d-block" *ngIf="showModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editMode ? 'Modifier le cours' : 'Nouveau cours' }}</h5>
+        <button class="btn-close" (click)="showModal=false"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-8"><label class="form-label">Nom du cours</label><input class="form-control" [(ngModel)]="selected.nom" placeholder="Nom"></div>
+          <div class="col-md-4"><label class="form-label">Salle</label><input class="form-control" [(ngModel)]="selected.salle" placeholder="Salle A"></div>
+          <div class="col-md-12"><label class="form-label">Description</label><input class="form-control" [(ngModel)]="selected.description"></div>
+          <div class="col-md-6"><label class="form-label">Coach</label><input class="form-control" [(ngModel)]="selected.coach"></div>
+          <div class="col-md-3"><label class="form-label">Jour</label>
+            <select class="form-select" [(ngModel)]="selected.jour">
+              <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
+            </select>
+          </div>
+          <div class="col-md-3"><label class="form-label">Categorie</label>
+            <select class="form-select" [(ngModel)]="selected.categorie">
+              <option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</option>
+            </select>
+          </div>
+          <div class="col-md-3"><label class="form-label">Heure debut</label><input type="time" class="form-control" [(ngModel)]="selected.heureDebut"></div>
+          <div class="col-md-3"><label class="form-label">Heure fin</label><input type="time" class="form-control" [(ngModel)]="selected.heureFin"></div>
+          <div class="col-md-3"><label class="form-label">Capacite max</label><input type="number" class="form-control" [(ngModel)]="selected.capaciteMax"></div>
+          <div class="col-md-3"><label class="form-label">Niveau</label>
+            <select class="form-select" [(ngModel)]="selected.niveau">
+              <option *ngFor="let n of niveaux" [value]="n">{{ n | titlecase }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showModal=false">Annuler</button>
+        <button class="btn btn-success" (click)="save()"><i class="bi bi-check-lg me-1"></i>{{ editMode ? 'Modifier' : 'Ajouter' }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop fade show" *ngIf="deleteConfirmId" (click)="deleteConfirmId=null"></div>
+<div class="modal show d-block" *ngIf="deleteConfirmId">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title text-danger">Confirmer</h5><button class="btn-close" (click)="deleteConfirmId=null"></button></div>
+      <div class="modal-body">Supprimer ce cours ?</div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" (click)="deleteConfirmId=null">Annuler</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteClass()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
