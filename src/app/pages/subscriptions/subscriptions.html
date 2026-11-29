@@ -1,45 +1,74 @@
-<div class="p-4">
+<div class="page-content">
+
+  <!-- Page header -->
   <div class="text-center mb-5">
-    <h2 class="fw-bold"><i class="bi bi-credit-card me-2 text-danger"></i>Tarifs & Abonnements</h2>
+    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:56px;height:56px;background:linear-gradient(135deg,#f87171,#ef4444);">
+      <i class="bi bi-credit-card text-white fs-5"></i>
+    </div>
+    <h2 class="fw-bold mb-1">Tarifs & Abonnements</h2>
     <p class="text-muted">Choisissez le forfait adapte a vos besoins</p>
   </div>
 
-  <div class="row g-4 justify-content-center">
+  <div class="row g-4 justify-content-center align-items-stretch">
     <div class="col-md-6 col-lg-4" *ngFor="let sub of subscriptions">
-      <div class="card border-0 shadow h-100 position-relative" [style.border-top]="'4px solid ' + sub.couleur">
-        <!-- Badge Populaire -->
+      <div class="card pricing-card h-100 position-relative shadow-sm"
+           [class.pricing-featured]="sub.populaire">
+
+        <!-- Popular badge -->
         <div *ngIf="sub.populaire" class="position-absolute top-0 start-50 translate-middle">
-          <span class="badge bg-primary px-3 py-2 rounded-pill shadow">
+          <span class="badge px-3 py-2 rounded-pill shadow" style="background:linear-gradient(135deg,#667eea,#4f46e5);font-size:0.75rem;">
             <i class="bi bi-star-fill me-1"></i>Populaire
           </span>
         </div>
 
-        <div class="card-body d-flex flex-column pt-4">
-          <div class="text-center mb-3">
+        <div class="card-body d-flex flex-column p-4" [style.padding-top]="sub.populaire ? '2.5rem !important' : null">
+
+          <!-- Price header -->
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                 style="width:48px;height:48px;" [style.background]="'rgba(' + hexToRgb(sub.couleur) + ',0.12)'">
+              <i class="bi bi-award fs-5" [style.color]="sub.couleur"></i>
+            </div>
             <h4 class="fw-bold mb-1">{{ sub.nom }}</h4>
-            <p class="text-muted small mb-3">{{ sub.description }}</p>
+            <p class="small mb-3" [ngClass]="sub.populaire ? 'text-secondary' : 'text-muted'">{{ sub.description }}</p>
             <div class="d-flex align-items-baseline justify-content-center gap-1">
-              <span class="fs-2 fw-bold" [style.color]="sub.couleur">{{ sub.prix | number }}</span>
-              <span class="text-muted">DA</span>
-              <span class="text-muted small">/{{ sub.duree === 'mensuel' ? 'mois' : sub.duree === 'trimestriel' ? '3 mois' : 'an' }}</span>
+              <span class="fw-black" style="font-size:2.4rem;line-height:1;" [style.color]="sub.couleur">{{ sub.prix | number }}</span>
+              <div>
+                <div class="small fw-semibold" [ngClass]="sub.populaire ? 'text-secondary' : 'text-muted'">DA</div>
+                <div class="small" [ngClass]="sub.populaire ? 'text-secondary' : 'text-muted'" style="font-size:0.7rem;">
+                  /{{ sub.duree === 'mensuel' ? 'mois' : sub.duree === 'trimestriel' ? '3 mois' : 'an' }}
+                </div>
+              </div>
             </div>
           </div>
 
-          <ul class="list-unstyled flex-grow-1">
+          <!-- Divider -->
+          <hr [style.border-color]="sub.populaire ? 'rgba(255,255,255,0.1)' : '#f1f5f9'" class="my-3">
+
+          <!-- Features -->
+          <ul class="list-unstyled flex-grow-1 mb-3">
             <li *ngFor="let av of sub.avantages" class="d-flex align-items-start gap-2 mb-2">
-              <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" [style.color]="sub.couleur"></i>
+              <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="font-size:0.85rem;" [style.color]="sub.couleur"></i>
               <span class="small">{{ av }}</span>
             </li>
           </ul>
 
-          <div class="mt-3">
-            <div class="text-muted small mb-2 fw-semibold">Acces inclus :</div>
+          <!-- Access tags -->
+          <div class="mb-4">
+            <div class="small fw-semibold mb-2" [ngClass]="sub.populaire ? 'text-secondary' : 'text-muted'">Acces inclus :</div>
             <div class="d-flex flex-wrap gap-1">
-              <span *ngFor="let a of sub.acces" class="badge bg-light text-dark border small">{{ a }}</span>
+              <span *ngFor="let a of sub.acces" class="badge small"
+                    [style.background]="sub.populaire ? 'rgba(255,255,255,0.1)' : '#f1f5f9'"
+                    [style.color]="sub.populaire ? '#94a3b8' : '#475569'">{{ a }}</span>
             </div>
           </div>
 
-          <button class="btn mt-4 w-100 fw-semibold" [style.background-color]="sub.couleur" [ngClass]="sub.populaire ? 'text-white' : 'text-dark'">
+          <!-- CTA Button -->
+          <button class="btn w-100 fw-semibold py-2"
+                  [style.background-color]="sub.couleur"
+                  [style.border-color]="sub.couleur"
+                  [style.color]="sub.populaire ? '#fff' : '#fff'"
+                  style="border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.15);">
             Choisir ce forfait
           </button>
         </div>
@@ -47,11 +76,16 @@
     </div>
   </div>
 
-  <div class="text-center mt-5 p-4 bg-light rounded">
-    <h5 class="fw-bold">Besoin d'une offre personnalisee ?</h5>
-    <p class="text-muted">Contactez notre equipe pour un forfait sur mesure pour groupes ou entreprises.</p>
-    <button class="btn btn-outline-dark px-4">
+  <!-- Contact CTA -->
+  <div class="mt-5 p-4 rounded-4 text-center" style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);border:1px solid #e2e8f0;">
+    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:48px;height:48px;background:#e0e7ff;">
+      <i class="bi bi-telephone-fill text-primary"></i>
+    </div>
+    <h5 class="fw-bold mb-1">Besoin d'une offre personnalisee ?</h5>
+    <p class="text-muted small mb-3">Contactez notre equipe pour un forfait sur mesure pour groupes ou entreprises.</p>
+    <button class="btn btn-primary px-4">
       <i class="bi bi-telephone me-2"></i>Nous contacter
     </button>
   </div>
+
 </div>

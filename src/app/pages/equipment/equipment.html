@@ -1,18 +1,22 @@
-<div class="p-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold mb-0"><i class="bi bi-tools me-2 text-warning"></i>Gestion des Equipements</h2>
+<div class="page-content">
+
+  <!-- Page header -->
+  <div class="page-title-bar">
+    <div>
+      <h2><i class="bi bi-tools me-2 text-warning"></i>Gestion des Equipements</h2>
+    </div>
     <button class="btn btn-warning text-dark" (click)="openAdd()">
       <i class="bi bi-plus-lg me-2"></i>Nouvel Equipement
     </button>
   </div>
 
   <!-- Filters -->
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-      <div class="row g-2">
+  <div class="filter-card card mb-4">
+    <div class="card-body py-3">
+      <div class="row g-2 align-items-center">
         <div class="col-md-5">
           <div class="input-group">
-            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+            <span class="input-group-text"><i class="bi bi-search text-muted"></i></span>
             <input type="text" class="form-control" placeholder="Nom ou marque..." [(ngModel)]="search" (input)="applyFilters()">
           </div>
         </div>
@@ -22,7 +26,7 @@
             <option *ngFor="let e of etats" [value]="e">{{ e | titlecase }}</option>
           </select>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
           <select class="form-select" [(ngModel)]="filterCategorie" (change)="applyFilters()">
             <option value="">Toutes categories</option>
             <option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</option>
@@ -33,10 +37,10 @@
   </div>
 
   <!-- Table -->
-  <div class="card border-0 shadow-sm">
+  <div class="data-card">
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
+        <thead>
           <tr>
             <th>Equipement</th>
             <th>Categorie</th>
@@ -50,16 +54,22 @@
         <tbody>
           <tr *ngFor="let eq of filtered">
             <td>
-              <div class="fw-semibold">{{ eq.nom }}</div>
+              <div class="fw-semibold small">{{ eq.nom }}</div>
               <small class="text-muted">{{ eq.marque }}</small>
             </td>
-            <td><span class="badge bg-light text-dark border">{{ eq.categorie }}</span></td>
-            <td class="fw-semibold">{{ eq.quantite }}</td>
-            <td class="small text-muted">{{ eq.emplacement }}</td>
-            <td><span class="badge" [ngClass]="getEtatBadge(eq.etat)">{{ eq.etat }}</span></td>
             <td>
-              <span [ngClass]="isMaintenanceUrgente(eq.prochaineMaintenance) ? 'text-danger fw-semibold' : 'text-muted'" class="small">
-                <i class="bi bi-wrench me-1" *ngIf="isMaintenanceUrgente(eq.prochaineMaintenance)"></i>
+              <span class="badge" style="background:#f1f5f9;color:#334155;">{{ eq.categorie }}</span>
+            </td>
+            <td>
+              <span class="fw-bold">{{ eq.quantite }}</span>
+            </td>
+            <td class="small text-muted">{{ eq.emplacement }}</td>
+            <td>
+              <span class="badge" [ngClass]="getEtatBadge(eq.etat)">{{ eq.etat }}</span>
+            </td>
+            <td>
+              <span [ngClass]="isMaintenanceUrgente(eq.prochaineMaintenance) ? 'text-danger fw-semibold' : 'text-muted'" class="small d-flex align-items-center gap-1">
+                <i class="bi bi-wrench" *ngIf="isMaintenanceUrgente(eq.prochaineMaintenance)"></i>
                 {{ eq.prochaineMaintenance | date:'dd/MM/yyyy' }}
               </span>
             </td>
@@ -69,14 +79,16 @@
             </td>
           </tr>
           <tr *ngIf="filtered.length === 0">
-            <td colspan="7" class="text-center text-muted py-4">
-              <i class="bi bi-tools fs-2 d-block mb-2"></i>Aucun equipement trouve
+            <td colspan="7" class="text-center text-muted py-5">
+              <i class="bi bi-tools fs-1 d-block mb-2 opacity-25"></i>
+              Aucun equipement trouve
             </td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
+
 </div>
 
 <!-- Modal -->
@@ -85,10 +97,10 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">{{ editMode ? 'Modifier' : 'Nouvel equipement' }}</h5>
+        <h5 class="modal-title fw-bold">{{ editMode ? 'Modifier' : 'Nouvel equipement' }}</h5>
         <button class="btn-close" (click)="showModal=false"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body px-4 py-3">
         <div class="row g-3">
           <div class="col-md-6"><label class="form-label">Nom</label><input class="form-control" [(ngModel)]="selected.nom"></div>
           <div class="col-md-6"><label class="form-label">Marque</label><input class="form-control" [(ngModel)]="selected.marque"></div>
@@ -119,11 +131,11 @@
 <div class="modal show d-block" *ngIf="deleteConfirmId">
   <div class="modal-dialog modal-sm">
     <div class="modal-content">
-      <div class="modal-header"><h5 class="modal-title text-danger">Confirmer</h5><button class="btn-close" (click)="deleteConfirmId=null"></button></div>
-      <div class="modal-body">Supprimer cet equipement ?</div>
+      <div class="modal-header"><h5 class="modal-title text-danger fw-bold">Confirmer</h5><button class="btn-close" (click)="deleteConfirmId=null"></button></div>
+      <div class="modal-body text-muted small">Supprimer cet equipement definitivement ?</div>
       <div class="modal-footer">
         <button class="btn btn-secondary btn-sm" (click)="deleteConfirmId=null">Annuler</button>
-        <button class="btn btn-danger btn-sm" (click)="deleteEquipment()">Supprimer</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteEquipment()"><i class="bi bi-trash me-1"></i>Supprimer</button>
       </div>
     </div>
   </div>

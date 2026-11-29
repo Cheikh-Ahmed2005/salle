@@ -1,28 +1,53 @@
-<div class="sidebar bg-dark text-white d-flex flex-column" style="width:240px; min-height:calc(100vh - 56px);">
-  <div class="p-3">
-    <small class="text-uppercase text-secondary fw-semibold tracking-wide">Menu Principal</small>
-  </div>
-  <nav class="nav flex-column px-2 gap-1">
-    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
-      <i class="bi bi-speedometer2 fs-5"></i><span>Tableau de bord</span>
-    </a>
-    <a routerLink="/members" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
-      <i class="bi bi-people-fill fs-5"></i><span>Membres</span>
-    </a>
-    <a routerLink="/classes" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
-      <i class="bi bi-calendar-week fs-5"></i><span>Cours & Seances</span>
-    </a>
-    <a routerLink="/equipment" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
-      <i class="bi bi-tools fs-5"></i><span>Equipements</span>
-    </a>
-    <a routerLink="/subscriptions" routerLinkActive="active" class="nav-link text-white rounded d-flex align-items-center gap-3 px-3 py-2">
-      <i class="bi bi-credit-card fs-5"></i><span>Abonnements</span>
-    </a>
-  </nav>
-  <div class="mt-auto p-3 border-top border-secondary">
-    <div class="d-flex align-items-center gap-2">
-      <div class="bg-success rounded-circle" style="width:8px;height:8px;"></div>
-      <small class="text-secondary">Salle ouverte</small>
+<div class="gym-sidebar sidebar text-white d-flex flex-column" style="min-height:calc(100vh - 60px);">
+
+  <!-- Brand -->
+  <div class="p-4" style="border-bottom:1px solid rgba(255,255,255,0.07);">
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-flex align-items-center justify-content-center rounded-3" style="width:38px;height:38px;background:rgba(79,70,229,0.25);">
+        <i class="bi bi-lightning-charge-fill text-warning"></i>
+      </div>
+      <div>
+        <div class="fw-bold text-white lh-1" style="font-size:0.95rem;">FitPro Gym</div>
+        <div style="color:#475569;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Management</div>
+      </div>
     </div>
   </div>
+
+  <!-- Label -->
+  <div class="px-4 pt-4 pb-1">
+    <span style="color:#475569;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;">Navigation</span>
+  </div>
+
+  <!-- Nav links -->
+  <nav class="nav flex-column px-3 gap-1">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link rounded-3 d-flex align-items-center gap-3 px-3 py-2">
+      <div class="sidebar-icon-wrapper"><i class="bi bi-speedometer2"></i></div>
+      <span>Tableau de bord</span>
+    </a>
+    <a routerLink="/members" routerLinkActive="active" class="nav-link rounded-3 d-flex align-items-center gap-3 px-3 py-2">
+      <div class="sidebar-icon-wrapper"><i class="bi bi-people-fill"></i></div>
+      <span>Membres</span>
+    </a>
+    <a routerLink="/classes" routerLinkActive="active" class="nav-link rounded-3 d-flex align-items-center gap-3 px-3 py-2">
+      <div class="sidebar-icon-wrapper"><i class="bi bi-calendar-week"></i></div>
+      <span>Cours & Seances</span>
+    </a>
+    <a routerLink="/equipment" routerLinkActive="active" class="nav-link rounded-3 d-flex align-items-center gap-3 px-3 py-2">
+      <div class="sidebar-icon-wrapper"><i class="bi bi-tools"></i></div>
+      <span>Equipements</span>
+    </a>
+    <a routerLink="/subscriptions" routerLinkActive="active" class="nav-link rounded-3 d-flex align-items-center gap-3 px-3 py-2">
+      <div class="sidebar-icon-wrapper"><i class="bi bi-credit-card"></i></div>
+      <span>Abonnements</span>
+    </a>
+  </nav>
+
+  <!-- Status -->
+  <div class="mt-auto p-4" style="border-top:1px solid rgba(255,255,255,0.07);">
+    <div class="d-flex align-items-center gap-2">
+      <div class="rounded-circle" style="width:8px;height:8px;background:#10b981;box-shadow:0 0 8px #10b981;flex-shrink:0;"></div>
+      <small style="color:#64748b;font-size:0.78rem;">Salle ouverte</small>
+    </div>
+  </div>
+
 </div>

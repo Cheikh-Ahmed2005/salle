@@ -1,69 +1,63 @@
-<div class="p-4">
-  <h2 class="mb-4 fw-bold">Tableau de bord</h2>
+<div class="page-content">
 
-  <!-- Stats Cards -->
+  <!-- Page header -->
+  <div class="page-title-bar">
+    <div>
+      <h2>Tableau de bord</h2>
+      <p>Apercu general de votre salle de sport</p>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
   <div class="row g-3 mb-4">
-    <div class="col-md-3">
-      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #0d6efd !important;">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <p class="text-muted small mb-1">Total Membres</p>
-              <h3 class="fw-bold mb-0">{{ memberStats?.total }}</h3>
-            </div>
-            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
-              <i class="bi bi-people-fill text-primary fs-4"></i>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card stat-blue shadow-sm h-100">
+        <div class="card-body d-flex justify-content-between align-items-center p-4">
+          <div>
+            <p class="stat-label">Total Membres</p>
+            <div class="stat-value">{{ memberStats?.total }}</div>
+            <p class="stat-sub"><i class="bi bi-arrow-up-short"></i>{{ memberStats?.actifs }} actifs</p>
           </div>
-          <small class="text-success"><i class="bi bi-arrow-up"></i> {{ memberStats?.actifs }} actifs</small>
+          <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
         </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #198754 !important;">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <p class="text-muted small mb-1">Membres Actifs</p>
-              <h3 class="fw-bold mb-0">{{ memberStats?.actifs }}</h3>
-            </div>
-            <div class="bg-success bg-opacity-10 rounded-circle p-3">
-              <i class="bi bi-person-check-fill text-success fs-4"></i>
-            </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card stat-green shadow-sm h-100">
+        <div class="card-body d-flex justify-content-between align-items-center p-4">
+          <div>
+            <p class="stat-label">Membres Actifs</p>
+            <div class="stat-value">{{ memberStats?.actifs }}</div>
+            <p class="stat-sub">{{ memberStats?.inactifs }} inactifs</p>
           </div>
-          <small class="text-muted">{{ memberStats?.inactifs }} inactifs</small>
+          <div class="stat-icon"><i class="bi bi-person-check-fill"></i></div>
         </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #ffc107 !important;">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <p class="text-muted small mb-1">Equipements</p>
-              <h3 class="fw-bold mb-0">{{ equipmentStats?.total }}</h3>
-            </div>
-            <div class="bg-warning bg-opacity-10 rounded-circle p-3">
-              <i class="bi bi-tools text-warning fs-4"></i>
-            </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card stat-amber shadow-sm h-100">
+        <div class="card-body d-flex justify-content-between align-items-center p-4">
+          <div>
+            <p class="stat-label">Equipements</p>
+            <div class="stat-value">{{ equipmentStats?.total }}</div>
+            <p class="stat-sub"><i class="bi bi-wrench me-1"></i>{{ equipmentStats?.mauvais }} maintenance</p>
           </div>
-          <small class="text-danger">{{ equipmentStats?.mauvais }} necessitent maintenance</small>
+          <div class="stat-icon"><i class="bi bi-tools"></i></div>
         </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #dc3545 !important;">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <p class="text-muted small mb-1">Abonnements Annuels</p>
-              <h3 class="fw-bold mb-0">{{ memberStats?.annuel }}</h3>
-            </div>
-            <div class="bg-danger bg-opacity-10 rounded-circle p-3">
-              <i class="bi bi-credit-card text-danger fs-4"></i>
-            </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card stat-red shadow-sm h-100">
+        <div class="card-body d-flex justify-content-between align-items-center p-4">
+          <div>
+            <p class="stat-label">Abonnements Annuels</p>
+            <div class="stat-value">{{ memberStats?.annuel }}</div>
+            <p class="stat-sub">{{ memberStats?.mensuel }} mensuels</p>
           </div>
-          <small class="text-muted">{{ memberStats?.mensuel }} mensuels</small>
+          <div class="stat-icon"><i class="bi bi-credit-card"></i></div>
         </div>
       </div>
     </div>
@@ -72,25 +66,26 @@
   <div class="row g-3">
     <!-- Recent Members -->
     <div class="col-md-6">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
-          <h6 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Membres Recents</h6>
+      <div class="data-card">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center px-4 py-3">
+          <h6 class="fw-bold mb-0 d-flex align-items-center gap-2">
+            <span class="section-icon" style="background:#ede9fe;"><i class="bi bi-people text-primary"></i></span>
+            Membres Recents
+          </h6>
           <a routerLink="/members" class="btn btn-sm btn-outline-primary">Voir tout</a>
         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">
             <div *ngFor="let member of recentMembers" class="list-group-item d-flex align-items-center gap-3">
-              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width:40px;height:40px;min-width:40px;">
-                {{ member.prenom[0] }}{{ member.nom[0] }}
-              </div>
+              <div class="member-avatar">{{ member.prenom[0] }}{{ member.nom[0] }}</div>
               <div class="flex-grow-1">
-                <div class="fw-semibold">{{ member.prenom }} {{ member.nom }}</div>
+                <div class="fw-semibold small">{{ member.prenom }} {{ member.nom }}</div>
                 <small class="text-muted">{{ member.objectif }}</small>
               </div>
               <span class="badge" [ngClass]="{
-                'bg-success': member.statut === 'actif',
-                'bg-secondary': member.statut === 'inactif',
-                'bg-warning text-dark': member.statut === 'suspendu'
+                'badge-status-actif':    member.statut === 'actif',
+                'badge-status-inactif':  member.statut === 'inactif',
+                'badge-status-suspendu': member.statut === 'suspendu'
               }">{{ member.statut }}</span>
             </div>
           </div>
@@ -100,27 +95,34 @@
 
     <!-- Upcoming Classes -->
     <div class="col-md-6">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
-          <h6 class="fw-bold mb-0"><i class="bi bi-calendar-week me-2 text-success"></i>Prochains Cours</h6>
+      <div class="data-card">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center px-4 py-3">
+          <h6 class="fw-bold mb-0 d-flex align-items-center gap-2">
+            <span class="section-icon" style="background:#d1fae5;"><i class="bi bi-calendar-week text-success"></i></span>
+            Prochains Cours
+          </h6>
           <a routerLink="/classes" class="btn btn-sm btn-outline-success">Voir tout</a>
         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">
             <div *ngFor="let cls of upcomingClasses" class="list-group-item">
-              <div class="d-flex justify-content-between align-items-start">
+              <div class="d-flex justify-content-between align-items-start mb-2">
                 <div>
-                  <div class="fw-semibold">{{ cls.nom }}</div>
+                  <div class="fw-semibold small">{{ cls.nom }}</div>
                   <small class="text-muted"><i class="bi bi-person me-1"></i>{{ cls.coach }}</small>
                 </div>
                 <div class="text-end">
-                  <div class="small text-muted">{{ cls.jour }} {{ cls.heureDebut }}</div>
-                  <small class="text-muted">{{ cls.inscrits }}/{{ cls.capaciteMax }} inscrits</small>
+                  <div class="badge" style="background:#f1f5f9;color:#334155;">{{ cls.jour }}</div>
+                  <div class="text-muted" style="font-size:0.72rem;margin-top:2px;">{{ cls.heureDebut }}</div>
                 </div>
               </div>
-              <div class="progress mt-2" style="height:4px;">
-                <div class="progress-bar" [ngClass]="getOccupancyPercent(cls.inscrits, cls.capaciteMax) >= 90 ? 'bg-danger' : 'bg-success'"
-                     [style.width.%]="getOccupancyPercent(cls.inscrits, cls.capaciteMax)"></div>
+              <div class="d-flex align-items-center gap-2">
+                <div class="progress flex-grow-1" style="height:5px;">
+                  <div class="progress-bar"
+                       [ngClass]="getOccupancyPercent(cls.inscrits, cls.capaciteMax) >= 90 ? 'bg-danger' : getOccupancyPercent(cls.inscrits, cls.capaciteMax) >= 70 ? 'bg-warning' : 'bg-success'"
+                       [style.width.%]="getOccupancyPercent(cls.inscrits, cls.capaciteMax)"></div>
+                </div>
+                <small class="text-muted text-nowrap">{{ cls.inscrits }}/{{ cls.capaciteMax }}</small>
               </div>
             </div>
           </div>
@@ -128,4 +130,5 @@
       </div>
     </div>
   </div>
+
 </div>
